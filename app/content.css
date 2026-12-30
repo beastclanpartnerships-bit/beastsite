@@ -1,0 +1,546 @@
+/* Gaya halaman publik untuk event, berita, dan merchandise. */
+.pub-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px clamp(18px, 5vw, 80px);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.pub-top a {
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+}
+
+.pub-top a:not(.track-link):hover {
+  color: var(--accent);
+}
+
+.pub-top a.track-link:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pub-brand {
+  font: 20px 'Archivo Black' !important;
+  letter-spacing: -1px;
+}
+
+.pub-wrap {
+  padding: 60px clamp(18px, 5vw, 80px) 90px;
+}
+
+.pub-wrap h1 {
+  font: clamp(48px, 9vw, 120px)/.85 'Archivo Black';
+  letter-spacing: -.07em;
+  margin: 0 0 40px;
+  text-transform: uppercase;
+}
+
+.pub-wrap h1 span {
+  color: var(--accent);
+}
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px 28px;
+}
+
+.pub-card {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--accent);
+  display: flex;
+  flex-direction: column;
+}
+
+.pub-card-img {
+  aspect-ratio: 4 / 3;
+  background: #b8aaa3 center/cover no-repeat;
+  border-bottom: 2px solid var(--ink);
+}
+
+.pub-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pub-card-body small {
+  font: 9px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.pub-card-body h2 {
+  margin: 0;
+  font: 24px/1.05 'Archivo Black';
+  letter-spacing: -.5px;
+}
+
+.pub-card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pub-price {
+  font: 20px 'Archivo Black' !important;
+  color: var(--ink) !important;
+}
+
+.pub-btn {
+  display: inline-block;
+  margin-top: auto;
+  align-self: flex-start;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--ink);
+  padding: 12px 16px;
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pub-btn:hover {
+  background: var(--night);
+}
+
+.pub-empty {
+  font: 12px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* Artikel: terpusat dan menyesuaikan lebar layar */
+.pub-article {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 80px) clamp(18px, 5vw, 24px) 90px;
+  box-sizing: border-box;
+}
+
+.pub-article .pub-meta {
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.pub-title {
+  font: clamp(34px, 7vw, 76px)/.95 'Archivo Black';
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  margin: 16px 0 32px;
+  overflow-wrap: anywhere;
+}
+
+.pub-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #b8aaa3 center/cover no-repeat;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--accent);
+  margin-bottom: 40px;
+}
+
+.pub-lead {
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 0 0 28px;
+}
+
+.pub-body {
+  font-size: clamp(16px, 1.9vw, 18px);
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.pub-article-foot {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+/* Deskripsi dengan baris baru apa adanya */
+.pub-desc {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Tabel ukuran / varian */
+.pub-table-wrap {
+  overflow-x: auto;
+  margin-top: 6px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+.pub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 260px;
+}
+
+.pub-table th,
+.pub-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pub-table th {
+  font: 10px 'DM Mono';
+  letter-spacing: .5px;
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.pub-table tbody tr:nth-child(even) {
+  background: var(--bone);
+}
+
+.pub-table td:first-child {
+  font-weight: 700;
+}
+
+/* Daftar selesai */
+.pub-past {
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 2px solid var(--ink);
+}
+
+.pub-subtitle {
+  font: clamp(36px, 6vw, 64px)/.9 'Archivo Black';
+  letter-spacing: -.05em;
+  margin: 0 0 36px;
+  text-transform: uppercase;
+}
+
+.pub-subtitle span {
+  color: var(--accent);
+}
+
+.pub-card.is-past {
+  opacity: .72;
+}
+
+.pub-card.is-past .pub-card-img {
+  filter: grayscale(1);
+}
+
+/* Halaman publik di layar kecil */
+@media (max-width: 640px) {
+  .pub-top {
+    padding: 14px 18px;
+  }
+
+  .pub-wrap {
+    padding: 40px 18px 70px;
+  }
+
+  .pub-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .pub-card-body h2 {
+    font-size: 22px;
+  }
+
+  .pub-table {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Halaman cek status pesanan ---------- */
+.track-wrap {
+  max-width: 780px;
+}
+
+.track-form {
+  display: grid;
+  grid-template-columns: 1fr 220px auto;
+  gap: 14px;
+  align-items: end;
+  padding: 22px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.track-field {
+  display: grid;
+  gap: 6px;
+}
+
+.track-field label {
+  font: 10px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.track-field input {
+  font: 15px 'DM Mono', monospace;
+  padding: 11px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  border-radius: 0;
+}
+
+.track-field input:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.track-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  height: 46px;
+  cursor: pointer;
+}
+
+.track-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--ink);
+  font-size: 14px;
+}
+
+.track-result {
+  margin-top: 28px;
+  padding: 26px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  display: grid;
+  gap: 20px;
+}
+
+.track-result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.track-code {
+  display: inline-block;
+  font: 11px 'DM Mono';
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  background: var(--night);
+  color: var(--night-text);
+  margin-bottom: 6px;
+}
+
+.track-result-head h2 {
+  margin: 0;
+  font: 26px/1.1 'Archivo Black';
+  letter-spacing: -.5px;
+}
+
+.track-date {
+  margin: 6px 0 0;
+  font: 11px 'DM Mono';
+  color: var(--muted);
+}
+
+.track-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  font: 11px 'DM Mono';
+  letter-spacing: 1px;
+  background: var(--bone);
+}
+
+.track-badge.is-baru {
+  background: #e8e0d8;
+  color: var(--ink);
+}
+
+.track-badge.is-diproses {
+  background: #f5c242;
+  color: #120f0e;
+}
+
+.track-badge.is-dibayar {
+  background: #2c6fbb;
+  color: #fff;
+}
+
+.track-badge.is-dikirim {
+  background: #7b4bb8;
+  color: #fff;
+}
+
+.track-badge.is-selesai {
+  background: #1f7a45;
+  color: #fff;
+}
+
+.track-badge.is-batal {
+  background: var(--accent);
+  color: #fff;
+}
+
+.track-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.track-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.track-steps li {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  padding: 10px 6px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  opacity: .55;
+}
+
+.track-steps li.is-done {
+  opacity: 1;
+  border-color: var(--ink);
+  background: var(--bone);
+}
+
+.track-steps li span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  font: 11px 'DM Mono';
+  background: var(--surface);
+}
+
+.track-steps li.is-done span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.track-steps li b {
+  font: 9px 'DM Mono';
+  letter-spacing: .8px;
+}
+
+.track-note {
+  padding: 12px 14px;
+  background: var(--bone);
+  border-left: 4px solid var(--accent);
+  font-size: 14px;
+}
+
+.track-items-box h3 {
+  margin: 0 0 12px;
+  font: 11px 'DM Mono';
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.track-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.track-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.track-items em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.track-totals {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.track-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.track-totals dt {
+  color: var(--muted);
+}
+
+.track-totals dd {
+  margin: 0;
+  font-family: 'DM Mono', monospace;
+}
+
+.track-totals .is-total {
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.track-totals .is-total dt {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .track-form {
+    grid-template-columns: 1fr;
+  }
+
+  .track-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}

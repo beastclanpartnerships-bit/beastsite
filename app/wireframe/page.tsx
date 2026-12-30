@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import "./wireframe.css";
 
 // Halaman internal untuk persiapan konten. Jangan diindeks mesin pencari.
@@ -17,6 +18,7 @@ const slots = [
 ];
 
 export default function WireframePage() {
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="wireframe-page">
       <header className="wf-header"><Link href="/">← KEMBALI KE WEBSITE</Link><span>BEASTCLAN® / EDITABLE VISUAL WIREFRAME</span></header>
