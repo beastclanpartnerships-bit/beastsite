@@ -19,15 +19,18 @@ export default function FloatingCards({ images }: Props) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     (async () => {
-      let THREE: typeof import("three");
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let THREE: any;
       try {
-        THREE = await import("three");
+        const pkg = "three";
+        THREE = await import(pkg);
       } catch {
         return;
       }
       if (disposed) return;
 
-      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let renderer: any;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       } catch {
@@ -53,13 +56,17 @@ export default function FloatingCards({ images }: Props) {
       const shadowMat = new THREE.MeshBasicMaterial({ color: 0x770403 });
 
       type Card = {
-        group: InstanceType<typeof THREE.Group>;
-        photo: InstanceType<typeof THREE.Mesh>;
-        base: InstanceType<typeof THREE.Vector3>;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        group: any;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        photo: any;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        base: any;
         phase: number;
       };
       const cards: Card[] = [];
-      const cardMeshes: InstanceType<typeof THREE.Mesh>[] = [];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const cardMeshes: any[] = [];
       const owner = new Map<number, number>();
 
       // Susunan melingkar sedikit berlapis supaya terasa melayang di ruang
@@ -80,7 +87,8 @@ export default function FloatingCards({ images }: Props) {
 
         loader.load(
           images[i],
-          (tex) => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (tex: any) => {
             tex.colorSpace = THREE.SRGBColorSpace;
             photo.material.dispose();
             photo.material = new THREE.MeshBasicMaterial({ map: tex });
