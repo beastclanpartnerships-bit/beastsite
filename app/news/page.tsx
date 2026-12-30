@@ -10,12 +10,19 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Berita & Pengumuman — BEASTCLAN®" };
 
 export default async function NewsPage() {
-  const supabase = await createClient();
-  const { data: items } = await supabase
-    .from("articles")
-    .select("id, title, slug, kind, excerpt, cover_url, published_at")
-    .eq("published", true)
-    .order("published_at", { ascending: false });
+  let items: { id: string; title: string; slug: string; kind: string; excerpt: string | null; cover_url: string | null; published_at: string | null }[] = [];
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("articles")
+      .select("id, title, slug, kind, excerpt, cover_url, published_at")
+      .eq("published", true)
+      .order("published_at", { ascending: false });
+    if (error) console.error("[news] query error:", error.message);
+    items = data ?? [];
+  } catch (e) {
+    console.error("[news] load error:", e);
+  }
 
   return (
     <div className="pub-page">

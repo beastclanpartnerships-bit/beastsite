@@ -35,15 +35,21 @@ function EventCard({ e, past = false }: { e: EventItem; past?: boolean }) {
 
 export default async function EventsPage() {
   await connection(); // render saat request, supaya tanggal hari ini selalu akurat
-  const supabase = await createClient();
-  const today = jakartaToday();
+  let upcomingItems: EventItem[] = [];
+  let pastItems: EventItem[] = [];
+  try {
+    const supabase = await createClient();
+    const today = jakartaToday();
 
-  const [upcoming, past] = await Promise.all([
-    supabase.from("events").select(COLUMNS).eq("published", true).gte("event_date", today).order("event_date", { ascending: true }),
-    supabase.from("events").select(COLUMNS).eq("published", true).lt("event_date", today).order("event_date", { ascending: false })
-  ]);
-  const upcomingItems = (upcoming.data as EventItem[] | null) ?? [];
-  const pastItems = (past.data as EventItem[] | null) ?? [];
+    const [upcoming, past] = await Promise.all([
+      supabase.from("events").select(COLUMNS).eq("published", true).gte("event_date", today).order("event_date", { ascending: true }),
+      supabase.from("events").select(COLUMNS).eq("published", true).lt("event_date", today).order("event_date", { ascending: false })
+    ]);
+    upcomingItems = (upcoming.data as EventItem[] | null) ?? [];
+    pastItems = (past.data as EventItem[] | null) ?? [];
+  } catch (e) {
+    console.error("[events] load error:", e);
+  }
 
   return (
     <div className="pub-page">

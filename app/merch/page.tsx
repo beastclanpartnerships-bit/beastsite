@@ -24,13 +24,19 @@ type Row = {
 
 export default async function MerchPage() {
   await connection();
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("merch")
-    .select("id, name, price_idr, description, image_url, merch_variants(size, stock)")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-  const items = (data as Row[] | null) ?? [];
+  let items: Row[] = [];
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("merch")
+      .select("id, name, price_idr, description, image_url, merch_variants(size, stock)")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+    if (error) console.error("[merch] query error:", error.message);
+    items = (data as Row[] | null) ?? [];
+  } catch (e) {
+    console.error("[merch] load error:", e);
+  }
 
   return (
     <div className="pub-page">
