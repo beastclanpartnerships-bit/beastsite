@@ -334,7 +334,7 @@ export default function HomeView({ events, articles, merch, instagramPosts, hero
             <p className="eyebrow">GOT AN IDEA? A BEAT? A BIG DREAM?</p>
             <h2>LET&apos;S<br /><span>BUILD.</span></h2>
           </div>
-          <a className="contact-circle" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+          <a className="contact-circle" href="https://www.instagram.com/beast_clannn/" target="_blank" rel="noreferrer">
             <span>START A<br />CONVERSATION</span>
             <ArrowUpRight size={34} />
           </a>
@@ -347,14 +347,14 @@ export default function HomeView({ events, articles, merch, instagramPosts, hero
           <div>
             <span className="mini-label">FOLLOW THE MOVEMENT</span>
             <div className="socials">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><InstagramIcon /> INSTAGRAM</a>
-              <a href="https://www.youtube.com/" target="_blank" rel="noreferrer"><YoutubeIcon /> YOUTUBE</a>
-              <a href="https://open.spotify.com/" target="_blank" rel="noreferrer"><Music2 size={18} /> SPOTIFY</a>
+              <a href="https://www.instagram.com/beast_clannn/" target="_blank" rel="noreferrer"><InstagramIcon /> INSTAGRAM</a>
+              <a href="https://www.youtube.com/@BeastClannn" target="_blank" rel="noreferrer"><YoutubeIcon /> YOUTUBE</a>
+              <a href="https://open.spotify.com/artist/31UeeLiDEoaOCNYDJXmqv2?si=f7e3fdcd915b46eb" target="_blank" rel="noreferrer"><Music2 size={18} /> SPOTIFY</a>
             </div>
           </div>
           <div className="contact-email">
             <span className="mini-label">DROP US A LINE</span>
-            <a href="mailto:hello@beastclan.id">HELLO@BEASTCLAN.ID <ArrowUpRight size={16} /></a>
+            <a href="mailto:beastclanpartnerships@gmail.com">beastclanpartnerships@gmail.com <ArrowUpRight size={16} /></a>
           </div>
         </div>
       </section>
